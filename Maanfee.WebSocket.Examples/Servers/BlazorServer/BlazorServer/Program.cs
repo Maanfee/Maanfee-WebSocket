@@ -17,11 +17,7 @@ var app = builder.Build();
 app.UseWebSocketServer();
 
 // The Blazor WebAssembly dashboard (BlazorServer.Client) is served by this host.
-if (app.Environment.IsDevelopment())
-    app.UseWebAssemblyDebugging();
-
-app.UseBlazorFrameworkFiles();
-app.UseStaticFiles();
+app.MapStaticAssets();   // also serves the fingerprinted names used by index.html (blazor.webassembly.<hash>.js)
 
 // What the dashboard calls.
 var chat = app.MapGroup("/api/chat");

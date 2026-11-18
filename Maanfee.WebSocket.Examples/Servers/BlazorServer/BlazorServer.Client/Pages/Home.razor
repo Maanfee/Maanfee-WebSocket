@@ -9,8 +9,8 @@
 
     <MudPaper Class="pa-4 mb-4" Elevation="2">
         <MudStack Row="true" Spacing="3" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap">
-            <MudChip T="string" @key="_state" Color="@(_online ? Color.Success : Color.Error)" Variant="Variant.Filled" Size="Size.Large">
-                @(_online ? _state : "Unreachable")
+            <MudChip T="string" @key="_state" Color="@(!_loaded ? Color.Default : _online ? Color.Success : Color.Error)" Variant="Variant.Filled" Size="Size.Large">
+                @(!_loaded ? "Connecting..." : _online ? _state : "Unreachable")
             </MudChip>
             <MudText>Connected clients: <b>@_clients.Count</b></MudText>
             <MudText Typo="Typo.caption" Class="mud-text-secondary">Clients connect to ws://@(_host)/ws</MudText>
@@ -71,6 +71,7 @@
     private string _host = "";
     private string _input = string.Empty;
     private bool _online;
+    private bool _loaded;   // false until the first poll finished, so the chip does not flash "Unreachable"
 
     protected override async Task OnInitializedAsync()
     {
@@ -111,6 +112,10 @@
         catch (Exception) when (!_cts.IsCancellationRequested)
         {
             _online = false;
+        }
+        finally
+        {
+            _loaded = true;
         }
     }
 
