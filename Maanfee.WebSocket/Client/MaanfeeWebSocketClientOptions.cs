@@ -18,6 +18,9 @@
                 throw new ArgumentOutOfRangeException(nameof(Port), "Port must be between 1 and 65535") : value;
         }
 
+        /// <summary>Connect over TLS (<c>wss://</c>). The server certificate must be valid for <see cref="Host"/>.</summary>
+        public bool UseSsl { get; set; }
+
         private long _maxMessageSize = 10 * 1024 * 1024;
         /// <summary>Maximum size of a single received message in bytes. 0 disables the limit.</summary>
         public long MaxMessageSize

@@ -10,7 +10,7 @@ namespace Maanfee.WebSocket
         {
             Options = options ?? new MaanfeeWebSocketClientOptions();
             MessageReader = new WebSocketMessageReader(Options.BufferSize, Options.MaxMessageSize);
-            ServerUrl = $"ws://{Options.Host}:{Options.Port}{Options.Path}";
+            ServerUrl = $"{(Options.UseSsl ? "wss" : "ws")}://{Options.Host}:{Options.Port}{Options.Path}";
 
             // Initialize state
             SetState(WebSocketClientState.Disconnected, "Initialized");
